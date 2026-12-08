@@ -41,16 +41,13 @@ django_modules/charts/
 
 ## Установка
 
-```bash
-# только этот модуль, без остальных
-pip install -e "D:\Vlad\Projects\Python\django-modules\charts"
-```
-
-Или из git:
+Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-charts @ git+https://github.com/Vlad-Korolev/django-module-charts.git@v1.0.0"
+pip install "django-module-charts @ git+https://github.com/Vlad-Korolev/django-module-charts.git@v1.0.1"
 ```
+
+Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
 INSTALLED_APPS += ["django_modules.charts"]

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-module-charts"
-version = "1.0.0"
+version = "1.0.1"
 description = "Графики ApexCharts для Django: конфигурации, HTMX-слоты, палитры"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -35,6 +35,10 @@ dev = [
   "pytest>=8.0",
   "pytest-django>=4.8",
 ]
+
+[project.urls]
+Repository = "https://github.com/Vlad-Korolev/django-module-charts"
+Issues = "https://github.com/Vlad-Korolev/django-module-charts/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
