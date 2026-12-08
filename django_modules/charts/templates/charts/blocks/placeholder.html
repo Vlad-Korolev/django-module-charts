@@ -1,0 +1,16 @@
+{% comment %}
+django_modules/charts/templates/charts/blocks/placeholder.html
+   Скелетон загрузки графика.
+   Параметры: height
+   Слоты: —
+{% endcomment %}
+{% comment %}
+  Универсальный скелетон графика. Параметр: height (px).
+{% endcomment %}
+<div class="card shadow-sm h-100">
+  <div class="card-body p-3 placeholder-glow">
+    <span class="placeholder col-3 d-block mb-3 rounded"></span>
+    <span class="placeholder col-6 d-block mb-3 rounded"></span>
+    <span class="placeholder col-12 d-block rounded chart-skeleton" style="height: {{ height }}px"></span>
+  </div>
+</div>

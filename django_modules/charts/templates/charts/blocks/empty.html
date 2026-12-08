@@ -1,0 +1,14 @@
+{% comment %}
+django_modules/charts/templates/charts/blocks/empty.html
+   Пустое состояние графика без данных.
+   Параметры: icon, message, hint
+   Слоты: —
+{% endcomment %}
+{% comment %}
+  Пустое состояние графика. Параметры: icon, message, hint.
+{% endcomment %}
+<div class="text-center py-5 text-muted">
+  <i class="bi {{ icon|default:'bi-inbox' }} display-4 d-block mb-2"></i>
+  <span class="fw-medium">{{ message|default:'Нет данных' }}</span>
+  {% if hint %}<p class="small mb-2">{{ hint }}</p>{% endif %}
+</div>

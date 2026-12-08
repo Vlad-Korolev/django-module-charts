@@ -1,0 +1,110 @@
+/* ============================================
+   django_modules/charts — charts.css
+   Оформление графиков ApexCharts и скелетонов загрузки.
+   Порядок подключения: apexcharts.css → charts.css.
+   Переменные --dm-* опциональны: без них используются --db-*
+   (проект DeviceBox) и значения Bootstrap.
+   ============================================ */
+
+/* ---------- Анимация появления ---------- */
+
+[data-chart] {
+    opacity: 0;
+    animation: charts-fade-in 0.4s ease forwards;
+}
+
+@keyframes charts-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Контейнер графика ---------- */
+
+.chart-mount {
+    width: 100%;
+    min-width: 0;
+}
+
+.chart-mount .apexcharts-canvas {
+    margin: 0 auto;
+}
+
+/* ---------- Пустое состояние / ошибка ---------- */
+
+.chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    color: var(--dm-ink-faint, var(--db-ink-faint, var(--bs-secondary-color, #6c757d)));
+    font-size: 13px;
+    text-align: center;
+}
+
+.chart-empty--error {
+    color: var(--bs-danger, #dc3545);
+}
+
+/* ---------- Тултип ---------- */
+
+/* Переопределяем токены вендора: специфичность (0,2,0)
+   для темы перекрывает встроенные .apexcharts-theme-* */
+.apexcharts-tooltip,
+.apexcharts-tooltip.apexcharts-theme-light,
+.apexcharts-tooltip.apexcharts-theme-dark {
+    --apx-tt-bg: var(--dm-tooltip-bg, var(--db-tooltip-bg, var(--bs-dark, #212529)));
+    --apx-tt-border: transparent;
+    --apx-tt-color: var(--dm-ink-inverse, var(--db-ink-inverse, var(--bs-white, #fff)));
+    --apx-tt-color-muted: var(--dm-tooltip-muted, var(--db-tooltip-muted, #adb5bd));
+    --apx-tt-shadow: var(--dm-shadow-tooltip, var(--db-shadow-tooltip, 0 0.5rem 1rem rgba(0, 0, 0, 0.15)));
+    --apx-tt-arrow-bg: var(--dm-tooltip-bg, var(--db-tooltip-bg, var(--bs-dark, #212529)));
+
+    font-family: var(--dm-font-sans, var(--db-font-sans, var(--bs-body-font-family, sans-serif)));
+    font-size: 13px;
+}
+
+/* Заголовок тултипа — с разделителем.
+   Селектор совпадает с вендорным (0,3,0), файл подключён позже. */
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title,
+.apexcharts-tooltip.apexcharts-theme-dark .apexcharts-tooltip-title {
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--dm-tooltip-divider, var(--db-tooltip-divider, rgba(255, 255, 255, 0.15)));
+    color: var(--dm-tooltip-muted, var(--db-tooltip-muted, #adb5bd));
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ---------- Hover-эффекты ---------- */
+
+.apexcharts-pie path:hover,
+.apexcharts-donut path:hover {
+    filter: brightness(1.15);
+}
+
+.apexcharts-bar-area:hover {
+    filter: brightness(1.1);
+}
+
+.apexcharts-heatmap-rect:hover {
+    filter: brightness(1.1);
+}
+
+/* ---------- Скелетоны загрузки ---------- */
+
+.chart-skeleton {
+    min-height: 80px;
+    opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-chart] {
+        animation: none;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,45 @@
+{% comment %}
+django_modules/charts/templates/charts/components/widget.html
+   График ApexCharts: контейнер, данные и пустое состояние.
+   Параметры: chart
+   Слоты: —
+{% endcomment %}
+{% load chart_tags %}
+{# django_modules/charts/templates/charts/components/widget.html #}
+{% comment %}
+  Карточка графика. Ответ эндпоинта: только карточка, без hx-атрибутов.
+  Транспорт (load/polling, swap) задаётся слотом страницы — см. charts/blocks/slot.html.
+{% endcomment %}
+<div class="card h-100 {{ chart.card_shadow }}{% if chart.card_border %} border{% endif %} {{ chart.card_class }}"
+     id="{{ chart.chart_id }}">
+  <div class="card-body p-3 d-flex flex-column">
+    {% if chart.title or chart.subtitle %}
+      <div class="d-flex justify-content-between align-items-start mb-1">
+        <div class="flex-grow-1 min-w-0">
+          {% if chart.title %}
+            <h6 class="mb-0 text-truncate">
+              {% if chart.icon %}<i class="bi {{ chart.icon }} me-2"></i>{% endif %}{{ chart.title }}
+            </h6>
+          {% endif %}
+          {% if chart.subtitle %}
+            <p class="text-muted small mb-2 mt-1">{{ chart.subtitle }}</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if chart.has_data %}
+      {{ chart.payload|json_script:chart.payload_id }}
+      <div class="chart-mount"
+           data-chart
+           data-chart-id="{{ chart.chart_id }}"
+           data-chart-type="{{ chart.type }}"
+           data-payload-id="{{ chart.payload_id }}"
+           style="height: {{ chart.height }}px"
+           role="img"
+           aria-label="{{ chart.aria_label }}"></div>
+    {% else %}
+      {% include "charts/blocks/empty.html" with icon=chart.empty_icon message=chart.empty_message hint=chart.empty_hint only %}
+    {% endif %}
+  </div>
+</div>

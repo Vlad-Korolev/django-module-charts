@@ -1,0 +1,18 @@
+{% comment %}
+django_modules/charts/templates/charts/blocks/slot.html
+   Слот графика: обёртка с HTMX-загрузкой и скелетоном.
+   Параметры: slot_id, url, extra_class, mode, interval, height
+   Слоты: —
+{% endcomment %}
+{% load chart_tags %}
+{% comment %}
+  Слот графика: стабильная обёртка с HTMX-атрибутами и скелетоном.
+  Параметры задаёт тег {% chart_slot %}.
+{% endcomment %}
+<div id="{{ slot_id }}"
+     class="h-100 {{ extra_class }}"
+     hx-get="{{ url }}"
+     hx-trigger="{% if mode == 'polling' %}load once, every {{ interval }}s{% else %}load once{% endif %}"
+     hx-swap="innerHTML">
+  {% chart_placeholder height=height %}
+</div>
