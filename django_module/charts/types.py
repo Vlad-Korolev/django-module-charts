@@ -1,4 +1,4 @@
-# django_modules/charts/types.py
+# django_module/charts/types.py
 """Конкретные типы графиков ApexCharts.
 
 Каждый класс описывает форму данных и опции конкретного типа. Рендерер

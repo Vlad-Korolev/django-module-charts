@@ -1,4 +1,4 @@
-# django_modules/charts/registry.py
+# django_module/charts/registry.py
 """Реестр типов графиков.
 
 Реестр связывает человекочитаемый вариант (``bar``, ``donut``, ``heatmap``)

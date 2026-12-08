@@ -24,7 +24,7 @@
 ## Состав
 
 ```text
-django_modules/charts/
+django_module/charts/
 ├── base.py                 # ChartConfig, ChartType, палитры, сериализация
 ├── types.py                # BarConfig, DonutConfig, LineConfig, ...
 ├── registry.py             # variant -> класс конфигурации
@@ -44,13 +44,13 @@ django_modules/charts/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-charts @ git+https://github.com/Vlad-Korolev/django-module-charts.git@v1.0.1"
+pip install "django-module-charts @ git+https://github.com/Vlad-Korolev/django-module-charts.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
-INSTALLED_APPS += ["django_modules.charts"]
+INSTALLED_APPS += ["django_module.charts"]
 ```
 
 Подключите ресурсы один раз на странице:
@@ -70,7 +70,7 @@ INSTALLED_APPS += ["django_modules.charts"]
 
 ```python
 from django.template.response import TemplateResponse
-from django_modules.charts import DonutConfig
+from django_module.charts import DonutConfig
 
 def statuses_chart(request):
     chart = DonutConfig(
@@ -123,7 +123,7 @@ Polling перерисовывает график целиком. Для «мя�
 Публичный импорт:
 
 ```python
-from django_modules.charts import (
+from django_module.charts import (
     BarConfig, DonutConfig, LineConfig, AreaConfig, SparklineConfig,
     HeatmapConfig, RadialBarConfig, GaugeConfig, PolarAreaConfig,
     ScatterConfig, TreemapConfig, PieConfig, BarsConfig,
@@ -133,7 +133,7 @@ from django_modules.charts import (
 
 `config.py` сохранён как фасад: старые импорты
 `from apps.extensions.charts.config import ...` заменяются на
-`from django_modules.charts.config import ...` без изменения кода.
+`from django_module.charts.config import ...` без изменения кода.
 
 ### Базовые поля `ChartConfig`
 
@@ -175,7 +175,7 @@ from django_modules.charts import (
 ### Реестр
 
 ```python
-from django_modules.charts import CHART_TYPES, get_chart_class
+from django_module.charts import CHART_TYPES, get_chart_class
 
 get_chart_class("donut")   # DonutConfig
 ```
@@ -246,7 +246,7 @@ pytest tests/test_charts.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.charts...` → `django_modules.charts...`.
+Импорты: `apps.extensions.charts...` → `django_module.charts...`.
 
 Старые пути шаблонов:
 

@@ -1,9 +1,9 @@
-# django_modules/charts/config.py
+# django_module/charts/config.py
 """Публичный API расширения charts.
 
 Модуль сохранён как фасад для обратной совместимости: существующие вьюхи
-импортируют ``DonutConfig``/``BarsConfig`` из ``django_modules.charts.config``.
-Новые типы добавляются в :mod:`django_modules.charts.types`.
+импортируют ``DonutConfig``/``BarsConfig`` из ``django_module.charts.config``.
+Новые типы добавляются в :mod:`django_module.charts.types`.
 """
 
 from .base import (

@@ -7,7 +7,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
-    "django_modules.charts",
+    "django_module.charts",
 ]
 
 MIDDLEWARE = []

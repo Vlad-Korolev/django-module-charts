@@ -1,4 +1,4 @@
-# django_modules/charts/templatetags/chart_tags.py
+# django_module/charts/templatetags/chart_tags.py
 """Теги подключения ресурсов и слотов графиков.
 
 Использование::

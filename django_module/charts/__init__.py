@@ -1,6 +1,6 @@
-# django_modules/charts/__init__.py
+# django_module/charts/__init__.py
 """Графики ApexCharts: конфигурации, реестр и публичный API."""
-__version__ = "1.0.1"
+__version__ = "2.0.0"
 
 
 from .config import (
