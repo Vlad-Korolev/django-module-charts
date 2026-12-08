@@ -1,4 +1,4 @@
-# django_module/charts/base.py
+﻿# charts/base.py
 """Базовые контракты расширения charts.
 
 Модуль описывает единый контракт между Python-конфигурацией графика и
@@ -13,7 +13,7 @@ JavaScript-рендерером:
   «есть ли данные».
 
 Новый тип графика добавляется как наследник :class:`ChartConfig` в
-``django_module/charts/types.py`` и не требует изменений в JS или
+``charts/types.py`` и не требует изменений в JS или
 шаблонах: рендерер получает готовые опции и тип ApexCharts.
 """
 
@@ -346,3 +346,4 @@ class ChartConfig:
             "aria_label": self.aria_label,
             "payload": self.payload,
         }
+

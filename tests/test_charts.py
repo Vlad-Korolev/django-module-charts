@@ -7,7 +7,7 @@ from decimal import Decimal
 import pytest
 from django.template.loader import render_to_string
 
-from django_module.charts import (
+from charts import (
     AreaConfig,
     BarConfig,
     DonutConfig,

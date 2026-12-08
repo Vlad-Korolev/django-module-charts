@@ -1,4 +1,4 @@
-# django_module/charts/registry.py
+﻿# charts/registry.py
 """Реестр типов графиков.
 
 Реестр связывает человекочитаемый вариант (``bar``, ``donut``, ``heatmap``)
@@ -56,3 +56,4 @@ def get_chart_class(variant: str) -> Type:
 
 
 __all__ = ["CHART_CLASSES", "CHART_TYPES", "get_chart_class"]
+

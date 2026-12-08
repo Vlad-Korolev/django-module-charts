@@ -1,7 +1,6 @@
-# charts — графики ApexCharts
+﻿# charts — графики ApexCharts
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Остальные модули не нужны.
+> Готовое к копированию Django-приложение: папка `charts/` копируется в `apps/modules/charts/`.
 
 Обёртка над [ApexCharts](https://apexcharts.com/) для Django-шаблонов: строит
 карточку графика, передаёт данные в JS одним JSON-payload и управляет
@@ -24,7 +23,7 @@
 ## Состав
 
 ```text
-django_module/charts/
+charts/
 ├── base.py                 # ChartConfig, ChartType, палитры, сериализация
 ├── types.py                # BarConfig, DonutConfig, LineConfig, ...
 ├── registry.py             # variant -> класс конфигурации
@@ -39,30 +38,29 @@ django_module/charts/
     └── apexcharts/         # вендорный ApexCharts 5.14
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `charts/` из этого репозитория в `apps/modules/charts/`
+проекта:
 
-```bash
-pip install "django-module-charts @ git+https://github.com/Vlad-Korolev/django-module-charts.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\charts" "D:\path\to\project\apps\modules\charts"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.charts"]
+INSTALLED_APPS += ["apps.modules.charts"]
 ```
 
-Подключите ресурсы один раз на странице:
+Импорты в проекте:
 
-```django
-{% load chart_tags %}
-
-{% block extra_head %}{{ block.super }}{% chart_css %}{% endblock %}
-{% block js_app %}{{ block.super }}{% chart_js %}{% endblock %}
+```python
+from apps.modules.charts import ...
 ```
 
-Теги идемпотентны: повторный вызов на странице не дублирует `<link>`/`<script>`.
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 ## Использование
 
@@ -70,7 +68,7 @@ INSTALLED_APPS += ["django_module.charts"]
 
 ```python
 from django.template.response import TemplateResponse
-from django_module.charts import DonutConfig
+from apps.modules.charts import DonutConfig
 
 def statuses_chart(request):
     chart = DonutConfig(
@@ -123,7 +121,7 @@ Polling перерисовывает график целиком. Для «мя�
 Публичный импорт:
 
 ```python
-from django_module.charts import (
+from apps.modules.charts import (
     BarConfig, DonutConfig, LineConfig, AreaConfig, SparklineConfig,
     HeatmapConfig, RadialBarConfig, GaugeConfig, PolarAreaConfig,
     ScatterConfig, TreemapConfig, PieConfig, BarsConfig,
@@ -133,7 +131,7 @@ from django_module.charts import (
 
 `config.py` сохранён как фасад: старые импорты
 `from apps.extensions.charts.config import ...` заменяются на
-`from django_module.charts.config import ...` без изменения кода.
+`from apps.modules.charts.config import ...` без изменения кода.
 
 ### Базовые поля `ChartConfig`
 
@@ -175,7 +173,7 @@ from django_module.charts import (
 ### Реестр
 
 ```python
-from django_module.charts import CHART_TYPES, get_chart_class
+from apps.modules.charts import CHART_TYPES, get_chart_class
 
 get_chart_class("donut")   # DonutConfig
 ```
@@ -241,12 +239,13 @@ CSS-переменные (все опциональны): `--dm-font-sans`, `--d
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_charts.py
 ```
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.charts...` → `django_module.charts...`.
+Импорты: `apps.extensions.charts...` → `apps.modules.charts...`.
 
 Старые пути шаблонов:
 
@@ -260,6 +259,13 @@ pytest tests/test_charts.py
 Вьюхи, которые рендерят `charts/widget.html`, переключите на
 `charts/components/widget.html`.
 
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
+
 ## Ограничения
 
 - Один график — один `chart_id`; при нескольких графиках на странице
@@ -268,3 +274,4 @@ pytest tests/test_charts.py
   JSON-совместимы (кроме `Decimal`, который приводится заранее).
 - `chart_js` подключает ApexCharts целиком (584 КБ); для лёгких страниц
   подключайте только нужные ресурсы вручную.
+

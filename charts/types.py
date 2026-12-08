@@ -1,4 +1,4 @@
-# django_module/charts/types.py
+﻿# charts/types.py
 """Конкретные типы графиков ApexCharts.
 
 Каждый класс описывает форму данных и опции конкретного типа. Рендерер
@@ -513,3 +513,4 @@ __all__ = [
     "SparklineConfig",
     "TreemapConfig",
 ]
+

@@ -1,27 +1,19 @@
-# django_module/charts/config.py
-"""Публичный API расширения charts.
+﻿# charts/__init__.py
+"""Графики ApexCharts: конфигурации, реестр и публичный API."""
+__version__ = "3.0.0"
 
-Модуль сохранён как фасад для обратной совместимости: существующие вьюхи
-импортируют ``DonutConfig``/``BarsConfig`` из ``django_module.charts.config``.
-Новые типы добавляются в :mod:`django_module.charts.types`.
-"""
 
-from .base import (
+from .config import (
+    CHART_CLASSES,
     CHART_ID_RE,
+    CHART_TYPES,
     DEFAULT_ICONS,
     PALETTES,
-    ChartConfig,
-    ChartType,
-    deep_merge,
-    normalize_points,
-    normalize_series,
-    to_json_number,
-)
-from .registry import CHART_CLASSES, CHART_TYPES, get_chart_class
-from .types import (
     AreaConfig,
     BarConfig,
     BarsConfig,
+    ChartConfig,
+    ChartType,
     DonutConfig,
     GaugeConfig,
     HeatmapConfig,
@@ -32,6 +24,11 @@ from .types import (
     ScatterConfig,
     SparklineConfig,
     TreemapConfig,
+    deep_merge,
+    get_chart_class,
+    normalize_points,
+    normalize_series,
+    to_json_number,
 )
 
 __all__ = [
@@ -61,3 +58,4 @@ __all__ = [
     "normalize_series",
     "to_json_number",
 ]
+

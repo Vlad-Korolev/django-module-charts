@@ -1,4 +1,4 @@
-# django_module/charts/templatetags/chart_tags.py
+﻿# charts/templatetags/chart_tags.py
 """Теги подключения ресурсов и слотов графиков.
 
 Использование::
@@ -86,3 +86,4 @@ def chart_slot(
         "interval": interval,
         "extra_class": extra_class,
     }
+
